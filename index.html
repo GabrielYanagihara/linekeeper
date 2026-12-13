@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092841">
+<link rel="icon" href="icon.png">
+<title>Linekeeper · Honolulu rail simulator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #092841; color: #f3f9ff; font: 1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 54rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+  h1 { margin: 0; font-size: clamp(2.75rem, 9vw, 4.75rem); line-height: 1.05; }
+  p { margin: .5rem 0 1.25rem; }
+  a { display: inline-block; padding: .7rem 1.15rem; border-radius: .4rem; background: #d6f551; color: #092841; font-weight: 750; }
+  h2 { margin: 1.5rem 0 .45rem; font-size: 1.125rem; }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #061929; border-radius: .5rem; }
+  footer {display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+  footer img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+  footer a{color:#82ebd0;background:none;padding:.4rem 0;text-decoration:underline;text-underline-offset:.2rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Linekeeper</h1>
+  <p>A Honolulu rail simulator</p>
+  <a href="game.html">Play Linekeeper</a>
+  <h2 id="preview">Watch the preview</h2>
+  <video controls playsinline preload="none" poster="poster.jpg" aria-labelledby="preview">
+    <source src="Linekeeper.mp4" type="video/mp4">
+    <a href="Linekeeper.mp4">Open the preview video</a>
+  </video>
+  <section aria-labelledby="process">
+    <h2 id="process">How I built Linekeeper</h2>
+    <p>I started with the nine Skyline stations from Kualakaʻi to Hālawa. I used public route maps and Oʻahu elevation and land-cover data to lay out the corridor in Unity, then modeled the trains, platforms, and scenery to fit the game.</p>
+    <p>The design grew around one question: when is it worth holding a train for someone making a connection? I used AI-assisted coding and art tools as I developed the simulation, tested the timing, and adapted the controls for touch. Linekeeper is an independent game inspired by Honolulu’s Skyline.</p>
+  </section>
+  <footer>
+    <img src="Gabriel.png" alt="Gabriel Yanagihara">
+    <strong>Gabriel Yanagihara · @GabrielMY</strong>
+    <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/gabrielyanagihara/">LinkedIn</a>
+    <a target="_blank" rel="noopener" href="https://www.instagram.com/gabrielmy/?hl=en">Instagram</a>
+    <a target="_blank" rel="noopener" href="https://www.gabrielyanagihara.com/">Get free AI lessons</a>
+  </footer>
+</main>
+</body>
+</html>
