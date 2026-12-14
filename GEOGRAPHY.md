@@ -1,13 +1,13 @@
 # Skyline geography in Linekeeper
 
-The playable corridor covers the first nine Skyline stations, from Kualakaʻi to Hālawa. The level preserves the mapped station order, bearings, bends, broad changes in grade, and the shape of Puʻuloa (Pearl Harbor). The station-to-station centerline measures 16.651 km in UTM coordinates. [HART route map](https://honolulutransit.org/about/route-map/)
+The full playable corridor runs from Kualakaʻi to Kālia. Stations 1–13 are in service, 14–19 are under construction and 20–21 represent a possible future extension. The playable versions of 14–21 are speculative. The level preserves the mapped station order, bearings, bends, broad changes in grade, and the shape of Puʻuloa (Pearl Harbor). The station-to-station centerline measures 31.864 km (16.651 km for the nine-stop route) in UTM coordinates. [HART route map](https://honolulutransit.org/about/route-map/)
 
 ## Sources
 
 | Layer | Source and use |
 | --- | --- |
-| Guideway plan | The West Oahu/Farrington Highway and Kamehameha Highway centerline features are in the public [ArcGIS Rail Line feature layer](https://www.arcgis.com/home/item.html?id=ef47c23a886c4a38a64410f14043d3c5). The two sections overlap by about 154 m. The game joins them through the overlap. The ArcGIS item's publisher metadata does not specify a license or survey revision date. |
-| Station locations | Honolulu's [TheBus and Skyline static GTFS feed](https://www.thebus.org/transitdata/Production/google_transit.zip), version `2026.11.13(2612_v7_BusRail_MERGED_Landlines)`. The nine public stops were snapped to the centerline after checking their bearing and position against the feed's Skyline route shape. Offsets are 0.31 to 4.00 m. |
+| Guideway plan | The West Oahu/Farrington Highway, Kamehameha Highway, Airport and City Center centerline features are in the public [ArcGIS Rail Line feature layer](https://www.arcgis.com/home/item.html?id=ef47c23a886c4a38a64410f14043d3c5). The first two sections overlap by about 154 m. The game joins them through the overlap. The ArcGIS item's publisher metadata does not specify a license or survey revision date. |
+| Station locations | Honolulu's [TheBus and Skyline static GTFS feed](https://www.thebus.org/transitdata/Production/google_transit.zip), version `2026.11.13(2612_v7_BusRail_MERGED_Landlines)`. The first 13 locations come from this feed. The game uses the centroids of the [HART station location buffers](https://www.arcgis.com/home/item.html?id=cd6bf3dae96349998a703be448c03889) to approximate 14–21. Locations are snapped to the alignment. The game straightens short sections through the stations to align the doors. |
 | Elevation | [USGS 3DEP 1/3 arc-second DEM](https://www.usgs.gov/3d-elevation-program/about-3dep-products-services), tiles [n22w159](https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n22w159/USGS_13_n22w159.tif) and [n22w158](https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n22w158/USGS_13_n22w158.tif). The ~10 m source DEMs were mosaicked to a 32 m grid in WGS 84 / UTM 4N. |
 | Coast and fields | [Hawaiʻi Statewide GIS coastline](https://geodata.hawaii.gov/arcgis/rest/services/Terrestrial/MapServer/3) supplies land and water masks. The [2020 Agricultural Land Use Baseline](https://geodata.hawaii.gov/arcgis/rest/services/LandUseLandCover/MapServer/19) supplies the field masks. Credit Hawaiʻi Statewide GIS Program and Hawaiʻi Department of Agriculture. |
 | Tree cover and pavement | NOAA Office for Coastal Management [C-CAP high-resolution land cover](https://coast.noaa.gov/digitalcoast/data/ccaphighres.html), Honolulu canopy and impervious 2021 rasters. Mixed forest, scrub and impervious fractions guide the 32 m terrain colors and scenery placement. |
@@ -51,4 +51,7 @@ e3b80addbc132b0f96e2e088f536d6c3d449d5095ef04d5b3857b2de72d3f5f4  coast.json
 2dc375f3379b3f336f0d6cc9f153d09baf6b64cc865f5d0cf605ab2fea76c952  agriculture.json
 5d645d958d6851a67bd42e2e8d59cc671d9bb7db41f5004d38a100f0ec84d36d  buildings.json
 51e6c1ff2e0523eb35d958be5e79ec96520b369f97664d1f0bc30798e639b2b4  roads.json
+a8cdc3ae1ae467f32aca0dc5f52cb8681a776127f4cb51c8a981853dd12ccc32  buffers.json
+5cf35bb6b9e74a44d3db9878ed409daf0e614f5e5b28bf8a1ca50a795562a530  town-roads.json
+0cb1295570c7b967fe3365461f2514230e1cf431e23b915f857d6a93c5ff3849  town-buildings.json
 ```
