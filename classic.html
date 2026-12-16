@@ -28,7 +28,7 @@ small {color:#b2daef;max-width:28rem;line-height:1.5;margin:14px auto}
 <h1>Linekeeper</h1>
 <div id="rail"><div id="bar"></div></div><small id="status">Preparing the line…</small>
 </section>
-<script src="Rush21.loader.js"></script>
+<script src="LineModes.loader.js"></script>
 <script>
 const canvas=document.querySelector("#line"), statusText=document.querySelector("#status");
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
@@ -66,13 +66,13 @@ if (location.protocol==="file:") {
  }
  async function startGame() {
    const [dataUrl, codeUrl] = await Promise.all([
-     unpackBuild("Rush21.data.unitypack", "application/octet-stream"),
-     unpackBuild("Rush21.wasm.unitypack", "application/wasm")
+     unpackBuild("LineModes.data.unitypack", "application/octet-stream"),
+     unpackBuild("LineModes.wasm.unitypack", "application/wasm")
    ]);
    try {
      return await createUnityInstance(canvas,{
    dataUrl,
-   frameworkUrl:"Rush21.framework.js",
+   frameworkUrl:"LineModes.framework.js",
    codeUrl,
    streamingAssetsUrl:"StreamingAssets",
    companyName:"Linekeeper Studio",
@@ -94,5 +94,43 @@ if (location.protocol==="file:") {
  }).catch(e=>{statusText.textContent="The game could not start. "+e;console.error(e)});
 }
 </script>
-</body>
+<style>#trick-mode{position:fixed;inset:0;background:#100d25}#trick-mode[hidden]{display:none}#trick-mode h1{color:#daff27}#returnModes{padding:12px}</style><script>// Unity owns the mode selection and stays mounted while the trick renderer is active.
+(()=>{
+const line=document.querySelector('#line')
+let layer,loading=false
+window.linekeeperReturn=()=>{
+ window.linekeeperSuspend?.()
+ layer.hidden=true
+ line.style.visibility='visible'
+ line.focus()
+ window.linekeeperTricksActive=false
+}
+window.linekeeperLoadError=err=>{
+ console.error(err)
+ loading=false
+ document.querySelector('#message').textContent='Could not load Brain Rot Rail. Check your connection and try again.'
+ document.querySelector('#returnModes').hidden=false
+}
+window.linekeeperTricks=()=>{
+ if(window.linekeeperTricksActive)return
+ window.linekeeperTricksActive=true
+ line.style.visibility='hidden'
+ if(window.linekeeperResume){
+ layer.hidden=false
+ window.linekeeperResume()
+ return
+ }
+ layer?.remove()
+ layer=document.createElement('div')
+ layer.id='trick-mode'
+ layer.innerHTML='<canvas id="game" tabindex="0" aria-label="Brain Rot Rail"></canvas><section id="loading"><h1>Brain Rot Rail</h1><small id="message">Loading the trick course…</small><button id="returnModes" hidden>All modes</button></section>'
+ document.body.append(layer)
+ document.querySelector('#returnModes').onclick=window.linekeeperReturn
+ const script=document.createElement('script')
+ script.src='LineTricks.js'
+ script.onerror=window.linekeeperLoadError
+ document.body.append(script)
+}
+})()
+</script></body>
 </html>
