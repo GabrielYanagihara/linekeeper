@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#092841">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Linekeeper · Honolulu Rail Simulator</title>
+<style>
+* { box-sizing:border-box }
+html,body { margin:0; background:#092841; color:#f3f9ff; width:100%;height:100%;overflow:hidden;
+font:500 16px system-ui,sans-serif; overscroll-behavior:none;user-select:none;-webkit-user-select:none }
+canvas {display:block;width:100%;height:100%;outline:none;touch-action:none}
+section {position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#092841;z-index:2}
+img {margin:auto;width:90px}
+h1 {font-size:2.4rem;letter-spacing:-.04em;margin:10px 0 30px}
+small {color:#b2daef;max-width:28rem;line-height:1.5;margin:14px auto}
+#rail {height:5px;width:min(70vw,340px);margin:auto;background:#235476;border-radius:8px;overflow:hidden}
+#bar {height:100%;background:#d6f551;transform-origin:left;transform:scaleX(0);transition:transform .25s}
+</style>
+</head>
+<body>
+<canvas id="line" tabindex="0" aria-label="Linekeeper, Honolulu rail simulator"></canvas>
+<section id="boarding">
+<img src="icon.png" alt="">
+<h1>Linekeeper</h1>
+<div id="rail"><div id="bar"></div></div><small id="status">Preparing the line…</small>
+</section>
+<script src="Rush21.loader.js"></script>
+<script>
+const canvas=document.querySelector("#line"), statusText=document.querySelector("#status");
+canvas.addEventListener("contextmenu",e=>e.preventDefault());
+// Convert primary touch contacts into the same discrete mouse transitions used on desktop.
+// Avoid duplicate browser compatibility clicks and WebAssembly touch callbacks.
+for (const type of ['touchstart','touchend','touchcancel','touchmove']) {
+ window.addEventListener(type,e=>{
+   if(e.target===canvas) {e.stopImmediatePropagation();if(e.cancelable)e.preventDefault();}
+ },{capture:true,passive:false});
+}
+let finger=null;
+function relay(e,kind,down) {
+ canvas.dispatchEvent(new MouseEvent(kind,{bubbles:true,cancelable:true,clientX:e.clientX,
+   clientY:e.clientY,screenX:e.screenX,screenY:e.screenY,buttons:down?1:0,button:0,view:window}));
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'||finger!==null)return;
+ e.preventDefault();finger=e.pointerId;canvas.setPointerCapture(finger);canvas.focus();
+ relay(e,'mousemove',false);relay(e,'mousedown',true);
+});
+canvas.addEventListener('pointermove',e=>{if(e.pointerId===finger)relay(e,'mousemove',true)});
+for(const type of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(type,e=>{
+ if(e.pointerId!==finger)return;
+ finger=null;relay(e,'mouseup',false);
+});
+if (location.protocol==="file:") {
+ statusText.textContent="Open Linekeeper from a web server. The Windows launcher starts one for you.";
+} else {
+ async function unpackBuild(path, type) {
+   const response = await fetch(path);
+   if (!response.ok || !response.body) throw new Error("Could not load " + path);
+   const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+   const bytes = await new Response(stream).arrayBuffer();
+   return URL.createObjectURL(new Blob([bytes], {type}));
+ }
+ async function startGame() {
+   const [dataUrl, codeUrl] = await Promise.all([
+     unpackBuild("Rush21.data.unitypack", "application/octet-stream"),
+     unpackBuild("Rush21.wasm.unitypack", "application/wasm")
+   ]);
+   try {
+     return await createUnityInstance(canvas,{
+   dataUrl,
+   frameworkUrl:"Rush21.framework.js",
+   codeUrl,
+   streamingAssetsUrl:"StreamingAssets",
+   companyName:"Linekeeper Studio",
+   productName:"Linekeeper",
+   productVersion:"0.2.0",
+   autoSyncPersistentDataPath:true,
+   devicePixelRatio:Math.min(devicePixelRatio,1.6),
+ },p=>{
+   document.querySelector("#bar").style.transform="scaleX("+p+")";
+   statusText.textContent=p<.9?"Preparing the line  ·  "+Math.round(100*p)+"%":"Opening the shift book…";
+     });
+   } finally {
+     URL.revokeObjectURL(dataUrl);
+     URL.revokeObjectURL(codeUrl);
+   }
+ }
+ startGame().then(()=>{
+   document.querySelector("#boarding").remove();canvas.focus();
+ }).catch(e=>{statusText.textContent="The game could not start. "+e;console.error(e)});
+}
+</script>
+</body>
+</html>
